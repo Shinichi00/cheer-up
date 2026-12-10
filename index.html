@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Milo ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #fff5f7, #ffe4ec, #fffafa);
+    color: #79515f;
+    overflow-x: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.9);
+    border: 2px solid #ffe0e9;
+    border-radius: 30px;
+    box-shadow: 0 12px 35px rgba(219,143,166,0.18);
+    position: relative;
+    z-index: 2;
+}
+
+.flower {
+    font-size: 45px;
+    animation: sway 3s ease-in-out infinite;
+}
+
+h1 {
+    color: #d77e9c;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #b78a99;
+    font-size: 14px;
+}
+
+.message {
+    background: #fff4f7;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 25px 0;
+    line-height: 1.8;
+    min-height: 120px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 30px;
+    background: #e99ab3;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #d77e9c;
+    transform: translateY(-3px);
+}
+
+#letter {
+    display: none;
+    background: #fff7f9;
+    border: 1px dashed #e9a7ba;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 20px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+#letter h2 {
+    text-align: center;
+    color: #d77e9c;
+}
+
+.footer {
+    font-size: 12px;
+    color: #c49aa8;
+    margin-top: 25px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes sway {
+    50% { transform: rotate(10deg) scale(1.08); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="flower">🌸</div>
+
+    <h1>Hi, Milo! ♡</h1>
+
+    <p class="subtitle">
+        A little surprise made just for you.
+    </p>
+
+    <div class="message" id="message">
+        Hey, Baby! 💗
+
+        I made something special for you.
+        It's just a little reminder of how much
+        you mean to me.
+
+        I hope this makes you smile today.
+    </div>
+
+    <button onclick="nextMessage()">
+        💌 A little reminder
+    </button>
+
+    <button onclick="showLetter()">
+        🎁 Open your surprise
+    </button>
+
+    <button onclick="toggleMusic()" id="musicButton">
+        🎵 Play background music
+    </button>
+
+    <div id="letter">
+
+        <h2>For My Baby ♡</h2>
+
+        Baby,
+
+        I just want you to know how special you are
+        to me. I'm proud of you, even on days when
+        things don't go as planned.
+
+        Don't forget to take care of yourself,
+        get enough rest, and never be too hard
+        on yourself.
+
+        Whatever happens, I'll always be here
+        cheering for you.
+
+        I love you, Baby. ♡
+
+        <p style="text-align:center;">
+            Always you. 💗
+        </p>
+
+    </div>
+
+    <div class="footer">
+        Made with love, just for you. 🌷
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <!-- Add your own MP3 file here -->
+    <source src="love-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const messages = [
+    "You are more than enough, Baby. Never forget that. ♡",
+
+    "I hope you always find reasons to smile. You deserve happiness. 🌸",
+
+    "Please don't forget to eat, rest, and take care of yourself. 💗",
+
+    "I'm proud of you, even for the little things you think don't matter.",
+
+    "No matter how difficult your day gets, remember that someone is always cheering for you. ♡"
+];
+
+let currentMessage = 0;
+
+function nextMessage() {
+    document.getElementById("message").innerText =
+        messages[currentMessage];
+
+    currentMessage++;
+
+    if (currentMessage >= messages.length) {
+        currentMessage = 0;
+    }
+}
+
+function showLetter() {
+    const letter = document.getElementById("letter");
+
+    if (letter.style.display === "block") {
+        letter.style.display = "none";
+    } else {
+        letter.style.display = "block";
+    }
+}
+
+const music = document.getElementById("music");
+
+function toggleMusic() {
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+        music.play().then(() => {
+            button.innerText = "⏸ Pause background music";
+        }).catch(() => {
+            alert("Please add your love-song.mp3 file beside index.html first.");
+        });
+    } else {
+        music.pause();
+        button.innerText = "🎵 Play background music";
+    }
+}
+
+// Floating hearts and flowers
+
+function createFloatingElement() {
+    const element = document.createElement("div");
+
+    element.className = "floating";
+
+    const decorations = ["💗", "💕", "🌸", "🌷", "♡", "✨"];
+
+    element.innerText =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    element.style.left = Math.random() * 100 + "vw";
+    element.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    const duration = 5 + Math.random() * 5;
+
+    element.style.animationDuration = duration + "s";
+
+    document.body.appendChild(element);
+
+    setTimeout(() => {
+        element.remove();
+    }, duration * 1000);
+}
+
+setInterval(createFloatingElement, 600);
+
+</script>
+
+</body>
+</html>
