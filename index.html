@@ -1,282 +1,371 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise for Milo ♡</title>
-
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Little Sunshine</title>
+<meta name="claude:search" content="A small cheer-up web page with sweet messages, silly jokes, tiny self-care nudges, poppable worry bubbles, a guided breathing circle and a virtual hug button. Soft mint and coral look, playful rounded type. Like a pocket pick-me-up or mood booster for a bad day.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
 <style>
-* {
-    box-sizing: border-box;
+/* Layout: one calm column, a big friendly hero, then small soft "toys" stacked below it. */
+:root {
+  --bg: #f1faf6;
+  --surface: #ffffff;
+  --ink: #1d3a44;
+  --muted: #55717b;
+  --accent: #ff7a6b;
+  --on-accent: #2b1a18;
+  --mint: #cdeee2;
+  --sun: #ffd166;
+  --line: #d3e8e0;
+  --shadow: rgba(29, 58, 68, 0.10);
+  --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f2128; --surface: #172e37; --ink: #e8f4f1; --muted: #9db8bf;
+    --accent: #ff8a7c; --on-accent: #2b1a18; --mint: #1f4a47; --sun: #e9b949;
+    --line: #28444e; --shadow: rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f2128; --surface: #172e37; --ink: #e8f4f1; --muted: #9db8bf;
+  --accent: #ff8a7c; --on-accent: #2b1a18; --mint: #1f4a47; --sun: #e9b949;
+  --line: #28444e; --shadow: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
 }
 
+* { box-sizing: border-box; }
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    font-family: 'Trebuchet MS', sans-serif;
-    background: linear-gradient(135deg, #fff5f7, #ffe4ec, #fffafa);
-    color: #79515f;
-    overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2.4rem, 9vw, 3.8rem); }
+h2 { font-size: 1.5rem; }
+p { margin: 0; }
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 44ch; }
+.eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+.hero { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+.hero h1 .who { color: var(--accent); }
+.namebox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 4px; }
+.namebox label { color: var(--muted); font-size: 0.95rem; }
+input[type="text"] {
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 2px solid var(--line); border-radius: 999px; padding: 6px 14px; width: 11em; min-width: 0;
+}
+input[type="text"]:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 
 .card {
-    width: 100%;
-    max-width: 450px;
-    padding: 35px 25px;
-    text-align: center;
-    background: rgba(255,255,255,0.9);
-    border: 2px solid #ffe0e9;
-    border-radius: 30px;
-    box-shadow: 0 12px 35px rgba(219,143,166,0.18);
-    position: relative;
-    z-index: 2;
+  background: var(--surface); border: 2px solid var(--line); border-radius: 24px;
+  padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 8px 24px var(--shadow);
 }
+.card-head { display: flex; flex-direction: column; gap: 4px; }
+.card-head p { color: var(--muted); font-size: 0.97rem; }
 
-.flower {
-    font-size: 45px;
-    animation: sway 3s ease-in-out infinite;
+button { font: inherit; cursor: pointer; }
+.btn {
+  background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px;
+  padding: 12px 24px; font-weight: 700; font-size: 1.05rem; align-self: flex-start;
+  transition: transform .15s ease;
 }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(0.97); }
+.btn.big { padding: 16px 32px; font-size: 1.2rem; }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
 
-h1 {
-    color: #d77e9c;
-    font-size: 29px;
-    margin-bottom: 8px;
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab {
+  background: var(--bg); color: var(--ink); border: 2px solid var(--line);
+  border-radius: 999px; padding: 6px 16px; font-weight: 600; font-size: 0.95rem;
 }
+.tab[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); }
 
-.subtitle {
-    color: #b78a99;
-    font-size: 14px;
+.msg {
+  min-height: 6.5em; display: flex; align-items: center;
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(1.3rem, 5vw, 1.75rem); line-height: 1.25;
+  background: var(--bg); border-radius: 18px; padding: 18px 20px; text-wrap: balance;
 }
+.msg.pop { animation: pop .35s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 
-.message {
-    background: #fff4f7;
-    border-radius: 20px;
-    padding: 20px;
-    margin: 25px 0;
-    line-height: 1.8;
-    min-height: 120px;
+.bubbles { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; }
+.bubble {
+  aspect-ratio: 1; max-width: 100%; border-radius: 50%; border: 2px solid var(--line);
+  background: radial-gradient(circle at 32% 28%, var(--surface), var(--mint));
+  color: var(--ink); font-size: 0.8rem; font-weight: 700; line-height: 1.15; padding: 8px;
+  transition: transform .15s ease, opacity .25s ease;
 }
+.bubble:hover { transform: scale(1.06); }
+.bubble.gone { transform: scale(1.5); opacity: 0; pointer-events: none; }
+.tally { color: var(--muted); font-size: 0.95rem; min-height: 1.5em; }
 
-button {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 12px 0;
-    border: none;
-    border-radius: 30px;
-    background: #e99ab3;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-    transition: .3s;
+.breath { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 8px 0; }
+.orb-box { width: 190px; height: 190px; display: grid; place-items: center; max-width: 100%; }
+.orb {
+  width: 110px; height: 110px; border-radius: 50%; background: var(--mint);
+  border: 3px solid var(--accent); display: grid; place-items: center;
+  transition: transform 4s ease-in-out;
 }
+.orb.in { transform: scale(1.65); }
+.orb-label { font-family: var(--font-display); font-size: 1.25rem; text-align: center; min-height: 1.5em; }
 
-button:hover {
-    background: #d77e9c;
-    transform: translateY(-3px);
-}
+.hug { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.hug-count { color: var(--muted); }
+.hug-count b { font-family: var(--font-display); font-size: 1.6rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-#letter {
-    display: none;
-    background: #fff7f9;
-    border: 1px dashed #e9a7ba;
-    border-radius: 18px;
-    padding: 20px;
-    margin-top: 20px;
-    line-height: 1.8;
-    text-align: left;
-}
+.note { border-left: 6px solid var(--sun); padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 8px; }
+.note p:last-child { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
+footer { color: var(--muted); font-size: 0.92rem; }
 
-#letter h2 {
-    text-align: center;
-    color: #d77e9c;
-}
+.floaty { position: fixed; pointer-events: none; z-index: 20; width: 28px; height: 28px; color: var(--accent); animation: floatup 1.6s ease-out forwards; }
+@keyframes floatup { from { opacity: 1; transform: translateY(0) scale(.7); } to { opacity: 0; transform: translateY(-140px) scale(1.2); } }
+canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
 
-.footer {
-    font-size: 12px;
-    color: #c49aa8;
-    margin-top: 25px;
-}
-
-.floating {
-    position: fixed;
-    bottom: -40px;
-    pointer-events: none;
-    animation: floatUp linear forwards;
-    z-index: 1;
-}
-
-@keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@keyframes sway {
-    50% { transform: rotate(10deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .msg.pop, .floaty { animation: none; }
+  .orb, .bubble, .btn { transition: none; }
 }
 </style>
-</head>
 
-<body>
-
-<div class="card">
-
-    <div class="flower">🌸</div>
-
-    <h1>Hi, Milo! ♡</h1>
-
-    <p class="subtitle">
-        A little surprise made just for you.
-    </p>
-
-    <div class="message" id="message">
-        Hey, Baby! 💗
-
-        I made something special for you.
-        It's just a little reminder of how much
-        you mean to me.
-
-        I hope this makes you smile today.
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">For you, Mahal.</p>
+    <h1>Hey, <span class="who" id="who">Baby</span>.</h1>
+    <p class="lead">Rough day? You don't have to fix anything right now. Press a button, pop a few worries, breathe for a minute.</p>
+    <div class="namebox">
+      <label for="name">What should I call you?</label>
+      <input type="text" id="name" maxlength="24" placeholder="Your name" autocomplete="off">
     </div>
+  </header>
 
-    <button onclick="nextMessage()">
-        💌 A little reminder
-    </button>
-
-    <button onclick="showLetter()">
-        🎁 Open your surprise
-    </button>
-
-    <button onclick="toggleMusic()" id="musicButton">
-        🎵 Play background music
-    </button>
-
-    <div id="letter">
-
-        <h2>For My Baby ♡</h2>
-
-        Baby,
-
-        I just want you to know how special you are
-        to me. I'm proud of you, even on days when
-        things don't go as planned.
-
-        Don't forget to take care of yourself,
-        get enough rest, and never be too hard
-        on yourself.
-
-        Whatever happens, I'll always be here
-        cheering for you.
-
-        I love you, Baby. ♡
-
-        <p style="text-align:center;">
-            Always you. 💗
-        </p>
-
+  <section class="card" aria-labelledby="h-one">
+    <div class="card-head">
+      <h2 id="h-one">Give me one</h2>
+      <p>Pick what you need most.</p>
     </div>
-
-    <div class="footer">
-        Made with love, just for you. 🌷
+    <div class="tabs" role="group" aria-label="Kind of message">
+      <button class="tab" data-mode="sweet" aria-pressed="true">Something sweet</button>
+      <button class="tab" data-mode="funny" aria-pressed="false">Something silly</button>
+      <button class="tab" data-mode="nudge" aria-pressed="false">Something small to do</button>
     </div>
+    <div class="msg" id="msg" aria-live="polite">Press the button. I have a few things to tell you.</div>
+    <button class="btn big" id="give">Cheer me up</button>
+  </section>
 
-</div>
+  <section class="card" aria-labelledby="h-pop">
+    <div class="card-head">
+      <h2 id="h-pop">Pop the worries</h2>
+      <p>Tap each one to get rid of it. They can wait until tomorrow.</p>
+    </div>
+    <div class="bubbles" id="bubbles"></div>
+    <p class="tally" id="tally" aria-live="polite"></p>
+  </section>
 
-<audio id="music" loop>
-    <!-- Add your own MP3 file here -->
-    <source src="love-song.mp3" type="audio/mpeg">
-</audio>
+  <section class="card" aria-labelledby="h-breathe">
+    <div class="card-head">
+      <h2 id="h-breathe">Breathe with me</h2>
+      <p>Four seconds in, four seconds out. Do it a few times.</p>
+    </div>
+    <div class="breath">
+      <div class="orb-box"><div class="orb" id="orb"></div></div>
+      <p class="orb-label" id="orbLabel" aria-live="polite">Ready when you are</p>
+      <button class="btn ghost" id="breatheBtn">Start</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-hug">
+    <div class="card-head">
+      <h2 id="h-hug">Send a hug</h2>
+      <p>Tap as many times as you like. I'll feel every one.</p>
+    </div>
+    <div class="hug">
+      <button class="btn" id="hugBtn">Hug</button>
+      <p class="hug-count"><b id="hugCount">0</b> hugs sent</p>
+    </div>
+  </section>
+
+  <section class="note" aria-label="A note">
+    <p class="eyebrow">A note from me</p>
+    <p>Hindi ko man kayang gawing madali ang bawat araw mo, pero promise ko, hindi ka mag-isa sa mga araw na nahihirapan ka. I'm always be here through ups and downs mo. Wedding vows yan HAHAHAHAHA. Anw, Iloveyousomuchhhh my yaniiiii muaaaaah.</p>
+  </section>
+
+  <footer>Made just for you. Come back whenever you need it.</footer>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
+(function () {
+  var HEART = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const messages = [
-    "You are more than enough, Baby. Never forget that. ♡",
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
-    "I hope you always find reasons to smile. You deserve happiness. 🌸",
+  /* ---- name ---- */
+  var nameIn = document.getElementById("name"), who = document.getElementById("who");
+  function setName(n) { who.textContent = n.trim() || "you"; }
+  var saved = store("ls-name"); if (saved) { nameIn.value = saved; setName(saved); }
+  nameIn.addEventListener("input", function () { setName(nameIn.value); store("ls-name", nameIn.value); });
+  function nm() { return nameIn.value.trim(); }
 
-    "Please don't forget to eat, rest, and take care of yourself. 💗",
+  /* ---- messages ---- */
+  var sweet = [
+    "You are doing better than you think you are.",
+    "Your laugh is one of my favorite sounds in the world.",
+    "You make ordinary days feel like something worth remembering.",
+    "Being tired doesn't mean you're failing. It means you've been carrying a lot.",
+    "Someone out there is very lucky to know you. I'm pretty sure it's me.",
+    "You are allowed to rest without earning it first.",
+    "The way you care about people is rare. Please save some of it for yourself.",
+    "Bad moods pass. You are still wonderful while this one does.",
+    "You don't have to be strong today. I'll be strong for both of us.",
+    "Your kindness has changed more days than you know.",
+    "You are enough, exactly like this, right now.",
+    "I'm proud of you, and not only for the big things."
+  ];
+  var funny = [
+    "Why did the scarecrow win an award? He was outstanding in his field.",
+    "I told my plants they were doing great. They've really been growing on me.",
+    "What do you call a sleepy dinosaur? A dino-snore.",
+    "Why don't eggs tell jokes? They'd crack each other up.",
+    "I'm on a seafood diet. I see food and I eat it.",
+    "What do you call cheese that isn't yours? Nacho cheese.",
+    "Why did the cookie go to the doctor? It felt crumby.",
+    "Breaking news: local person is allowed to take a nap. More at eleven."
+  ];
+  var nudges = [
+    "Drink a full glass of water. Go ahead, I'll wait.",
+    "Roll your shoulders back three times and unclench your jaw.",
+    "Put on one song you love and listen to the whole thing.",
+    "Text a friend something nice. It will cheer you up too.",
+    "Step outside or open a window for one minute of fresh air.",
+    "Eat something that tastes good, even if it's small.",
+    "Stretch your arms up high, then let them drop. Do it twice.",
+    "Write down one thing that went okay today, however tiny."
+  ];
+  var modes = { sweet: sweet, funny: funny, nudge: nudges };
+  var labels = { sweet: "Cheer me up", funny: "Make me laugh", nudge: "Give me something to do" };
+  var mode = "sweet", last = -1;
+  var msg = document.getElementById("msg"), give = document.getElementById("give");
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      mode = t.dataset.mode; last = -1;
+      tabs.forEach(function (x) { x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+      give.textContent = labels[mode];
+    });
+  });
+  give.addEventListener("click", function (e) {
+    var list = modes[mode], i;
+    do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1);
+    last = i;
+    var text = list[i];
+    if (mode === "sweet" && nm() && Math.random() < 0.5) text = nm() + ", " + text.charAt(0).toLowerCase() + text.slice(1);
+    msg.textContent = text;
+    msg.classList.remove("pop"); void msg.offsetWidth; msg.classList.add("pop");
+    var r = give.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 26);
+  });
 
-    "I'm proud of you, even for the little things you think don't matter.",
+  /* ---- bubbles ---- */
+  var worries = ["deadlines", "overthinking", "messy room", "that email", "not enough sleep", "what ifs", "to-do list", "bad hair day", "comparing", "being late", "money stuff", "tomorrow"];
+  var wrap = document.getElementById("bubbles"), tally = document.getElementById("tally"), popped = 0;
+  function buildBubbles() {
+    wrap.innerHTML = ""; popped = 0; tally.textContent = "";
+    worries.forEach(function (w) {
+      var b = document.createElement("button");
+      b.className = "bubble"; b.textContent = w; b.setAttribute("aria-label", "Pop worry: " + w);
+      b.addEventListener("click", function () {
+        if (b.classList.contains("gone")) return;
+        b.classList.add("gone"); popped++;
+        var r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 8);
+        if (popped === worries.length) {
+          tally.innerHTML = "";
+          tally.append("All gone. Look at you, lighter already. ");
+          var again = document.createElement("button");
+          again.className = "tab"; again.textContent = "Bring them back";
+          again.addEventListener("click", buildBubbles);
+          tally.appendChild(again);
+          burst(innerWidth / 2, innerHeight / 3, 60);
+        } else {
+          tally.textContent = popped + " of " + worries.length + " popped";
+        }
+      });
+      wrap.appendChild(b);
+    });
+  }
+  buildBubbles();
 
-    "No matter how difficult your day gets, remember that someone is always cheering for you. ♡"
-];
-
-let currentMessage = 0;
-
-function nextMessage() {
-    document.getElementById("message").innerText =
-        messages[currentMessage];
-
-    currentMessage++;
-
-    if (currentMessage >= messages.length) {
-        currentMessage = 0;
-    }
-}
-
-function showLetter() {
-    const letter = document.getElementById("letter");
-
-    if (letter.style.display === "block") {
-        letter.style.display = "none";
+  /* ---- breathing ---- */
+  var orb = document.getElementById("orb"), orbLabel = document.getElementById("orbLabel"), bb = document.getElementById("breatheBtn");
+  var timer = null, inhale = false;
+  function step() {
+    inhale = !inhale;
+    orb.classList.toggle("in", inhale);
+    orbLabel.textContent = inhale ? "Breathe in" : "Breathe out";
+  }
+  bb.addEventListener("click", function () {
+    if (timer) {
+      clearInterval(timer); timer = null; inhale = false;
+      orb.classList.remove("in"); orbLabel.textContent = "Nicely done"; bb.textContent = "Start again";
     } else {
-        letter.style.display = "block";
+      step(); timer = setInterval(step, 4000); bb.textContent = "Stop";
     }
-}
+  });
 
-const music = document.getElementById("music");
+  /* ---- hugs ---- */
+  var hugCount = document.getElementById("hugCount"), hugs = parseInt(store("ls-hugs"), 10) || 0;
+  hugCount.textContent = hugs;
+  document.getElementById("hugBtn").addEventListener("click", function (e) {
+    hugs++; hugCount.textContent = hugs; store("ls-hugs", String(hugs));
+    var r = e.currentTarget.getBoundingClientRect();
+    for (var i = 0; i < 3; i++) floatHeart(r.left + r.width / 2 + (Math.random() * 60 - 30), r.top, i * 120);
+  });
+  function floatHeart(x, y, delay) {
+    if (reduced) return;
+    var s = document.createElement("span");
+    s.className = "floaty"; s.style.left = x + "px"; s.style.top = y + "px"; s.style.animationDelay = delay + "ms";
+    s.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="' + HEART + '"/></svg>';
+    document.body.appendChild(s);
+    setTimeout(function () { s.remove(); }, 1900 + delay);
+  }
 
-function toggleMusic() {
-    const button = document.getElementById("musicButton");
-
-    if (music.paused) {
-        music.play().then(() => {
-            button.innerText = "⏸ Pause background music";
-        }).catch(() => {
-            alert("Please add your love-song.mp3 file beside index.html first.");
-        });
-    } else {
-        music.pause();
-        button.innerText = "🎵 Play background music";
+  /* ---- confetti ---- */
+  var cv = document.getElementById("fx"), cx = cv.getContext("2d"), parts = [], running = false;
+  var heartPath = null; try { heartPath = new Path2D(HEART); } catch (e) {}
+  function size() { cv.width = innerWidth; cv.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  var colors = ["#ff7a6b", "#ffd166", "#7fd1b9", "#ff9fb2", "#8fc7ff"];
+  function burst(x, y, n) {
+    if (reduced) return;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 6;
+      parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, r: 5 + Math.random() * 7,
+        c: colors[Math.floor(Math.random() * colors.length)], life: 1, heart: Math.random() < 0.5, rot: Math.random() * 6 });
     }
-}
-
-// Floating hearts and flowers
-
-function createFloatingElement() {
-    const element = document.createElement("div");
-
-    element.className = "floating";
-
-    const decorations = ["💗", "💕", "🌸", "🌷", "♡", "✨"];
-
-    element.innerText =
-        decorations[Math.floor(Math.random() * decorations.length)];
-
-    element.style.left = Math.random() * 100 + "vw";
-    element.style.fontSize = (15 + Math.random() * 20) + "px";
-
-    const duration = 5 + Math.random() * 5;
-
-    element.style.animationDuration = duration + "s";
-
-    document.body.appendChild(element);
-
-    setTimeout(() => {
-        element.remove();
-    }, duration * 1000);
-}
-
-setInterval(createFloatingElement, 600);
-
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function tick() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(function (p) { return p.life > 0; });
+    parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.vx *= 0.99; p.life -= 0.016; p.rot += 0.08;
+      cx.save(); cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c; cx.translate(p.x, p.y); cx.rotate(p.rot);
+      if (p.heart && heartPath) { var s = p.r / 12; cx.scale(s, s); cx.translate(-12, -12); cx.fill(heartPath); }
+      else { cx.beginPath(); cx.arc(0, 0, p.r / 2, 0, Math.PI * 2); cx.fill(); }
+      cx.restore();
+    });
+    if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+  }
+})();
 </script>
 
-</body>
-</html>
+</body></html>
